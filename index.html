@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Tool BQ</title>
+  <link rel="icon" href="assets/logo.png">
+  <link rel="stylesheet" href="styles.css"/>
+</head>
+<body>
+  <div id="bg"><div class="orb orb1"></div><div class="orb orb2"></div><div class="orb orb3"></div></div>
+
+  <!-- Screen 1: Key Gate -->
+  <section id="gate" class="screen center">
+    <div class="top-controls">
+      <button id="themeToggle" class="chip">🌙/☀️</button>
+      <select id="accentPick" class="chip">
+        <option value="purple" selected>Tím</option>
+        <option value="blue">Xanh</option>
+        <option value="pink">Hồng</option>
+        <option value="lime">Lime</option>
+      </select>
+    </div>
+    <div class="gateCard" id="gateCard">
+      <img src="assets/logo.png" class="glogo" alt="Tool BQ">
+      <h1>Tool BQ</h1>
+      <p class="muted">Nhập key để vào trình chỉnh sửa video</p>
+      <div class="gateForm">
+        <input id="gateKey" type="password" placeholder="Nhập key truy cập..." autofocus/>
+        <button id="gateBtn" class="primary">Tiếp tục</button>
+      </div>
+      <div id="gateAlert" class="alert hidden">
+        <strong>Key Không Hợp Lệ</strong><br/>
+        Mua / Liên hệ Zalo: <a href="https://zalo.me/0947032885" target="_blank">0947032885</a>
+      </div>
+    </div>
+    <footer class="muted small">© Tool BQ</footer>
+  </section>
+
+  <!-- Screen 2: App -->
+  <section id="app" class="screen hidden">
+    <header class="topbar">
+      <div class="left"><img src="assets/logo.png" class="logo"><span class="title">Tool BQ – Web Editor</span></div>
+      <div class="right">
+        <select id="accentPick2" class="chip">
+          <option value="purple" selected>Tím</option>
+          <option value="blue">Xanh</option>
+          <option value="pink">Hồng</option>
+          <option value="lime">Lime</option>
+        </select>
+        <button id="themeToggle2" class="chip">🌙/☀️</button>
+        <a id="logout" class="link">Đổi key</a>
+      </div>
+    </header>
+
+    <main class="container">
+      <div class="panel">
+        <h3>1) Chọn video</h3>
+        <input id="videoFile" type="file" accept="video/*"/>
+        <div class="row">
+          <label>Thời lượng</label>
+          <select id="cut">
+            <option value="60">1 phút</option>
+            <option value="120">2 phút</option>
+            <option value="180">3 phút</option>
+            <option value="240">4 phút</option>
+            <option value="300">5 phút</option>
+          </select>
+        </div>
+        <div class="row">
+          <label>Độ phân giải xuất</label>
+          <select id="resOut">
+            <option value="keep" selected>Giữ nguyên</option>
+            <option value="720">720p</option>
+            <option value="1080">1080p</option>
+          </select>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>2) Tuỳ chọn overlay</h3>
+        <div class="checks">
+          <label><input type="checkbox" id="hLine" checked> Gạch ngang</label>
+          <label><input type="checkbox" id="vLine" checked> Gạch dọc</label>
+          <label><input type="checkbox" id="chevL" checked> “&lt;” chạy</label>
+          <label><input type="checkbox" id="chevR" checked> “&gt;” chạy</label>
+          <label><input type="checkbox" id="blink" checked> Chấm tròn 3s/10s</label>
+        </div>
+        <div class="row">
+          <label>Logo ảnh</label><input id="logoImg" type="file" accept="image/*"/>
+        </div>
+        <div class="row">
+          <label>Logo chữ</label><input id="logoText" placeholder="Tool BQ" value="Tool BQ"/>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3>3) Xuất video</h3>
+        <button id="exportBtn" class="primary wide">Xuất MP4</button>
+        <progress id="progress" max="100" value="0" style="display:none"></progress>
+        <pre id="log" class="log"></pre>
+        <a id="download" class="btn" style="display:none" download="toolbq-output.mp4">⬇️ Tải video</a>
+      </div>
+    </main>
+
+    <footer class="muted small center">Xử lý cục bộ trên trình duyệt bằng ffmpeg.wasm • Máy yếu có thể chạy chậm</footer>
+  </section>
+
+  <script>
+    window.WORKER_BASE_URL = "https://toolbq-worker.YOURACCOUNT.workers.dev";
+    window.STATIC_KEY = "khacuong1#";
+  </script>
+  <script src="app.js"></script>
+</body>
+</html>
